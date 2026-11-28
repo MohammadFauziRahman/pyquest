@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +16,21 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $teamAccounts = [
+            ['name' => 'Mohammad Fauzi Rahman', 'email' => 'fauzi@pyquest.id'],
+            ['name' => 'Rafly Rafiandy', 'email' => 'rafly@pyquest.id'],
+            ['name' => 'Ahmad Shogie Pratama', 'email' => 'shogie@pyquest.id'],
+            ['name' => 'Muhammad Yudi Fitriayadi', 'email' => 'yudi@pyquest.id'],
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ($teamAccounts as $account) {
+            User::updateOrCreate(
+                ['email' => $account['email']],
+                [
+                    'name' => $account['name'],
+                    'password' => Hash::make('password'),
+                ]
+            );
+        }
     }
 }
