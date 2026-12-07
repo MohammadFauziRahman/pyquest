@@ -29,6 +29,7 @@
                     <a href="#materi" class="pq-nav-link js-scroll-link">Materi</a>
                     <a href="#fitur" class="pq-nav-link js-scroll-link">Fitur</a>
                     <a href="#cara-belajar" class="pq-nav-link js-scroll-link">Cara Belajar</a>
+                    <a href="#harga" class="pq-nav-link js-scroll-link">Paket</a>
                     <a href="#tentang" class="pq-nav-link js-scroll-link">Tentang</a>
                     <a href="#tim" class="pq-nav-link js-scroll-link">Tim</a>
                 </nav>
@@ -304,7 +305,68 @@
                 </div>
             </section>
 
-            {{-- 5. TENTANG --}}
+            {{-- 5. PAKET LANGGANAN --}}
+            <section id="harga" class="pq-section pq-section-white">
+                <div class="pq-container">
+                    <div class="pq-section-head pq-reveal">
+                        <span class="pq-eyebrow">PAKET PEMBELAJARAN</span>
+                        <h2>Pilih Paket yang Sesuai dengan Tujuan Belajarmu</h2>
+                        <p>Mulai gratis, lanjutkan ke Premium, atau gunakan seluruh fitur intensif dengan Pro.</p>
+                    </div>
+
+                    <div class="pq-pricing-grid">
+                        <article class="pq-price-card pq-reveal">
+                            <span class="pq-price-kicker">Paket Dasar</span>
+                            <h3>Gratis</h3>
+                            <div class="pq-price-value"><strong>Rp0</strong><span>/ selamanya</span></div>
+                            <ul>
+                                <li>Materi Bubble Sort, Selection Sort, Linear Search</li>
+                                <li>Visualisasi dan praktik terbatas</li>
+                                <li>Game serta kuis dasar</li>
+                                <li>Laporan progres dasar</li>
+                            </ul>
+                            @auth
+                                <a href="{{ route('dashboard') }}" class="pq-btn pq-btn-outline pq-btn-block">Masuk ke Dashboard</a>
+                            @else
+                                <button type="button" class="pq-btn pq-btn-outline pq-btn-block" data-open-modal="registerModal">Daftar Gratis</button>
+                            @endauth
+                        </article>
+
+                        <article class="pq-price-card is-featured pq-reveal">
+                            <span class="pq-price-popular">PALING POPULER</span>
+                            <span class="pq-price-kicker">Paket Pelajar</span>
+                            <h3>Premium</h3>
+                            <div class="pq-price-value"><strong>Rp45.000</strong><span>/ bulan</span></div>
+                            <small class="pq-price-save">Rp450.000/tahun · hemat 16,7%</small>
+                            <ul>
+                                <li>Semua visualisasi utama</li>
+                                <li>Praktik Python lengkap</li>
+                                <li>Semua game dan kuis</li>
+                                <li>Laporan lengkap</li>
+                                <li>Materi lanjutan terbatas</li>
+                            </ul>
+                            <a href="{{ route('paket') }}" class="pq-btn pq-btn-primary pq-btn-block">Pilih Premium</a>
+                        </article>
+
+                        <article class="pq-price-card pq-reveal">
+                            <span class="pq-price-kicker">Paket Intensif</span>
+                            <h3>Pro</h3>
+                            <div class="pq-price-value"><strong>Rp75.000</strong><span>/ bulan</span></div>
+                            <small class="pq-price-save">Rp750.000/tahun · hemat 16,7%</small>
+                            <ul>
+                                <li>Seluruh fitur Premium</li>
+                                <li>Quick Sort, DFS, dan Binary Tree</li>
+                                <li>Materi algoritma lanjutan</li>
+                                <li>Materi eksklusif dan pembelajaran intensif</li>
+                            </ul>
+                            <a href="{{ route('paket') }}" class="pq-btn pq-btn-dark pq-btn-block">Pilih Pro</a>
+                        </article>
+                    </div>
+                    <p class="pq-price-note">Sertifikat Keahlian tetap terpisah seharga Rp100.000. Kelas eksklusif Rp35.000–Rp75.000 per kelas.</p>
+                </div>
+            </section>
+
+            {{-- 6. TENTANG --}}
             <section id="tentang" class="pq-section pq-section-white">
                 <div class="pq-container">
                     <div class="pq-about-block">
@@ -368,7 +430,7 @@
                 </div>
             </section>
 
-            {{-- 6. TIM PENGEMBANG --}}
+            {{-- 7. TIM PENGEMBANG --}}
             <section id="tim" class="pq-section pq-section-soft">
                 <div class="pq-container">
                     <div class="pq-section-head pq-reveal">
@@ -436,6 +498,7 @@
                         <li><a href="#beranda" class="js-scroll-link">Beranda</a></li>
                         <li><a href="#fitur" class="js-scroll-link">Fitur</a></li>
                         <li><a href="#cara-belajar" class="js-scroll-link">Cara Belajar</a></li>
+                        <li><a href="#harga" class="js-scroll-link">Paket Langganan</a></li>
                         <li><a href="#tentang" class="js-scroll-link">Tentang</a></li>
                         <li><a href="#tim" class="js-scroll-link">Tim</a></li>
                     </ul>

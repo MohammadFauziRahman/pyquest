@@ -32,10 +32,24 @@
             <div class="pq-prof-meta">
                 <span>Peringkat #1 Leaderboard</span>
                 <span>Bergabung {{ $user->created_at?->format('M Y') ?? '2026' }}</span>
+                <span>Paket {{ ucfirst($user->subscriptionPlan()) }}</span>
+                @if ($pendingSubscription = $user->subscriptions()->where('status', 'pending')->latest()->first())
+                    <span>Menunggu Pembayaran: {{ ucfirst($pendingSubscription->plan) }}</span>
+                @endif
             </div>
             <div class="pq-prof-actions">
                 <a href="{{ route('belajar') }}" class="pq-btn-white">Lanjut Belajar</a>
                 <a href="{{ route('game') }}" class="pq-btn-glass">Main Game (+XP)</a>
+                <a href="{{ route('paket') }}" class="pq-btn-glass">Kelola Paket</a>
+                @if (isset($pendingSubscription) && $pendingSubscription->snap_token)
+                    <a href="{{ route('paket.payment.show', $pendingSubscription) }}" class="pq-btn-glass">Lanjutkan Pembayaran</a>
+                @endif
+                @if ($user->activeSubscription)
+                    <form method="POST" action="{{ route('paket.cancel') }}">
+                        @csrf
+                        <button type="submit" class="pq-btn-glass">Batalkan Langganan</button>
+                    </form>
+                @endif
             </div>
         </div>
     </div>

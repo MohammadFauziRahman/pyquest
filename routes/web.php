@@ -3,9 +3,11 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\SubscriptionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingController::class, 'index'])->name('home');
+Route::get('/paket', [SubscriptionController::class, 'index'])->name('paket');
 Route::get('/login', fn () => redirect()->route('home'))->name('login');
 
 Route::middleware('auth')->group(function () {
@@ -24,6 +26,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil', [DashboardController::class, 'profil'])->name('profil');
     Route::post('/profil/update', [DashboardController::class, 'updateProfile'])->name('profil.update');
     Route::post('/profil/password', [DashboardController::class, 'updatePassword'])->name('profil.password');
+    Route::post('/paket/checkout', [SubscriptionController::class, 'checkout'])->name('paket.checkout');
+    Route::post('/paket/payment', [SubscriptionController::class, 'createPayment'])->name('paket.payment');
+    Route::get('/paket/payment/{subscription}', [SubscriptionController::class, 'showPayment'])->name('paket.payment.show');
+    Route::get('/paket/payment/{subscription}/status', [SubscriptionController::class, 'paymentStatus'])->name('paket.payment.status');
+    Route::post('/paket/cancel/{subscription?}', [SubscriptionController::class, 'cancel'])->name('paket.cancel');
 });
 
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');

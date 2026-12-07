@@ -918,3 +918,68 @@ button, input { font-family: inherit; }
 
     .pq-nav-actions .pq-btn-primary { display: none; }
 }
+
+.pq-pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+.pq-price-card {
+    position: relative;
+    background: var(--pq-white);
+    border: 1px solid var(--pq-border);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: var(--pq-shadow);
+}
+.pq-price-card.is-featured {
+    border: 2px solid var(--pq-blue);
+    box-shadow: 0 18px 45px rgba(37,99,235,.16);
+}
+.pq-price-popular {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: var(--pq-blue-tint);
+    color: var(--pq-blue);
+    font-size: .65rem;
+    font-weight: 800;
+}
+.pq-price-kicker { color: var(--pq-muted); font-size: .72rem; font-weight: 800; text-transform: uppercase; }
+.pq-price-card h3 { margin: 8px 0 12px; font-size: 1.55rem; }
+.pq-price-value { display:flex; align-items:baseline; gap:7px; margin-bottom:4px; }
+.pq-price-value strong { font-size:1.75rem; color:var(--pq-ink); }
+.pq-price-value span { color:var(--pq-muted); font-size:.78rem; }
+.pq-price-save { display:block; color:#047857; font-weight:700; margin-bottom:16px; }
+.pq-price-card ul { min-height:190px; list-style:none; padding:0; margin:18px 0 22px; }
+.pq-price-card li { padding:8px 0 8px 24px; position:relative; color:var(--pq-slate); font-size:.88rem; }
+.pq-price-card li::before { content:'✓'; position:absolute; left:0; color:#10b981; font-weight:900; }
+.pq-price-note { text-align:center; color:var(--pq-muted); margin:22px 0 0; font-size:.82rem; }
+.pq-btn-dark { background:#0f172a; color:#fff; border:1px solid #0f172a; }
+.pq-plan-form { display:flex; flex-direction:column; gap:12px; }
+.pq-plan-form label { display:flex; flex-direction:column; gap:7px; font-size:.78rem; font-weight:800; }
+.pq-plan-form select, .pq-checkout-form select { width:100%; border:1px solid var(--pq-border); border-radius:10px; padding:11px 12px; background:#fff; }
+.pq-checkout-card { background:#fff; border:1px solid var(--pq-border); border-radius:18px; padding:32px; box-shadow:var(--pq-shadow); }
+.pq-checkout-card h1 { margin:8px 0; }
+.pq-checkout-card p { color:var(--pq-muted); }
+.pq-checkout-total { display:flex; justify-content:space-between; align-items:center; padding:18px; margin:22px 0; background:var(--pq-blue-tint); border-radius:12px; }
+.pq-checkout-total strong { color:var(--pq-blue); font-size:1.35rem; }
+.pq-checkout-form { display:flex; flex-direction:column; gap:10px; }
+.pq-checkout-form label { font-weight:800; }
+.pq-demo-payment-note { padding:12px; border-radius:10px; background:#fffbeb; color:#92400e; font-size:.78rem; line-height:1.5; }
+.pq-payment-instruction { display:grid; grid-template-columns:220px 1fr; gap:22px; align-items:center; border:1px solid var(--pq-border); border-radius:14px; padding:20px; margin:20px 0; }
+.pq-payment-qr { min-height:180px; display:grid; place-items:center; background:#fff; border:1px solid var(--pq-border); border-radius:12px; }
+.pq-payment-qr img { width:180px; height:180px; }
+.pq-payment-instruction h3 { margin:0 0 8px; }
+.pq-payment-instruction p { margin:0 0 8px; color:var(--pq-muted); }
+.pq-payment-instruction small { color:var(--pq-blue); font-weight:800; }
+.pq-payment-code { font-family:'JetBrains Mono', monospace; letter-spacing:.08em; font-size:1.35rem; color:var(--pq-blue); background:var(--pq-blue-tint); border-radius:10px; padding:14px; margin:12px 0; user-select:all; }
+.pq-payment-status { display:flex; gap:12px; align-items:flex-start; background:#fff7ed; border:1px solid #fed7aa; border-radius:12px; padding:14px; margin-bottom:18px; }
+.pq-payment-status-dot { width:10px; height:10px; border-radius:50%; background:#f97316; margin-top:5px; flex:none; animation:pqPulse 1.5s infinite; }
+.pq-payment-status p { margin:3px 0 0; color:var(--pq-muted); font-size:.82rem; }
+@keyframes pqPulse { 50% { opacity:.35; } }
+@media (max-width:600px) { .pq-payment-instruction { grid-template-columns:1fr; } .pq-payment-qr { margin:auto; } }
+@media (max-width: 900px) { .pq-pricing-grid { grid-template-columns:1fr; } .pq-price-card ul { min-height:0; } }

@@ -70,6 +70,12 @@ class DashboardController extends Controller
 
         abort_if($selectedSub === null, 404);
 
+        if (! $this->canAccessSubmaterial($selectedSub['slug'])) {
+            return redirect()
+                ->route('paket')
+                ->with('error', 'Materi ini tidak tersedia pada paket akun Anda. Upgrade untuk membuka akses penuh.');
+        }
+
         if (! $selectedSub['unlocked']) {
             return redirect()
                 ->route('belajar')
@@ -253,6 +259,11 @@ class DashboardController extends Controller
         $selected = collect($games)->firstWhere('slug', $slug);
         abort_if($selected === null, 404);
 
+        $freeGames = ['sorting-challenge', 'find-the-minimum', 'merge-puzzle'];
+        if (! in_array($slug, $freeGames, true) && ! Auth::user()->hasPaidPlan()) {
+            abort(403, 'Game ini memerlukan paket Premium atau Pro.');
+        }
+
         return view('game-play', [
             'game' => $selected,
             'games' => $games,
@@ -284,6 +295,29 @@ class DashboardController extends Controller
         $progress = $this->getProgressSummary();
 
         return view('terminal', $progress);
+    }
+
+    private function canAccessSubmaterial(string $slug): bool
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        if ($user->isPro()) {
+            return true;
+        }
+
+        $freeSlugs = ['bubble-sort', 'selection-sort', 'linear-search'];
+        if (in_array($slug, $freeSlugs, true)) {
+            return true;
+        }
+
+        if (! $user->hasPaidPlan()) {
+            return false;
+        }
+
+        $proOnlySlugs = ['quick-sort', 'dfs', 'binary-tree'];
+
+        return ! in_array($slug, $proOnlySlugs, true);
     }
 
     /**

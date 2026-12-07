@@ -7,6 +7,12 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## PyQuest subscription payments
+
+Subscription payments use Midtrans Snap in Sandbox mode by default. Configure `MIDTRANS_SERVER_KEY` and `MIDTRANS_CLIENT_KEY` from the Midtrans Sandbox dashboard in `.env`, then run `php artisan config:clear`. The checkout opens Midtrans Snap for the selected QRIS, GoPay, or BCA Virtual Account method. After payment, the app verifies the transaction directly with Midtrans and activates the plan only after a matching successful payment is confirmed. This status check works without a public webhook URL or tunnel.
+
+Sandbox transactions are for testing and do not move real money. Use the Sandbox payment credentials and test scenarios from the [Midtrans testing guide](https://docs.midtrans.com/docs/testing-payment-on-sandbox). Do not use production keys unless the merchant account is approved and the app is intentionally being switched to live payments. For production, set `MIDTRANS_IS_PRODUCTION=true` and replace both keys with Production keys.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

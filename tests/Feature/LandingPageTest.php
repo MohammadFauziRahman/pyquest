@@ -159,6 +159,15 @@ class LandingPageTest extends TestCase
             ->assertSee('1 dari 10 submateri tuntas dipelajari');
     }
 
+    public function test_free_user_cannot_open_pro_only_material(): void
+    {
+        $user = User::where('email', 'fauzi@pyquest.id')->first();
+
+        $this->actingAs($user)
+            ->get(route('belajar.detail', 'quick-sort'))
+            ->assertRedirect(route('paket'));
+    }
+
     public function test_python_terminal_executes_real_python_and_game_awards_xp(): void
     {
         $user = User::where('email', 'fauzi@pyquest.id')->first();
